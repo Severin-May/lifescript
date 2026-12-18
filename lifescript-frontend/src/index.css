@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+/* For the few colours that need a different shade on a light background. */
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
+/* Bundled with the app, so it works offline; the editor and code examples stay monospace. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Grows a little past full size and settles, for a success mark appearing. */
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Colour roles: components use these instead of fixed greys, so the theme switch only changes the values below. */
+@theme inline {
+  --color-app: var(--app);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-bar: var(--bar);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-dim: var(--fg-dim);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+}
+
+:root {
+  --app: var(--color-gray-900);
+  --panel: var(--color-gray-800);
+  --raised: var(--color-gray-700);
+  --bar: var(--color-gray-950);
+  --line: var(--color-gray-700);
+  --line-soft: var(--color-gray-800);
+  --fg: var(--color-white);
+  --fg-soft: var(--color-gray-200);
+  --fg-dim: var(--color-gray-300);
+  --muted: var(--color-gray-400);
+  --subtle: var(--color-gray-500);
+  --faint: var(--color-gray-600);
+}
+
+[data-theme='light'] {
+  --app: var(--color-gray-50);
+  --panel: var(--color-gray-100);
+  --raised: var(--color-gray-200);
+  --bar: var(--color-gray-200);
+  --line: var(--color-gray-300);
+  --line-soft: var(--color-gray-200);
+  --fg: var(--color-gray-900);
+  --fg-soft: var(--color-gray-800);
+  --fg-dim: var(--color-gray-700);
+  --muted: var(--color-gray-600);
+  --subtle: var(--color-gray-500);
+  --faint: var(--color-gray-400);
+}
+
+.driver-popover.lifescript-tour {
+  background: var(--panel);
+  color: var(--fg-soft);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font-family: inherit;
+}
+.lifescript-tour .driver-popover-title {
+  color: var(--fg);
+  font-size: 1rem;
+}
+.lifescript-tour .driver-popover-description {
+  color: var(--fg-dim);
+  line-height: 1.5;
+}
+.lifescript-tour .driver-popover-progress-text,
+.lifescript-tour .driver-popover-close-btn {
+  color: var(--muted);
+}
+.lifescript-tour .driver-popover-footer button {
+  background: var(--raised);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  text-shadow: none;
+  padding: 0.25rem 0.75rem;
+}
+.lifescript-tour .driver-popover-arrow-side-left {
+  border-left-color: var(--panel);
+}
+.lifescript-tour .driver-popover-arrow-side-right {
+  border-right-color: var(--panel);
+}
+.lifescript-tour .driver-popover-arrow-side-top {
+  border-top-color: var(--panel);
+}
+.lifescript-tour .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--panel);
+}
+
+@page {
+  margin: 12mm;
+}
+@media print {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+  body > canvas {
+    display: none;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
